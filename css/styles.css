@@ -60,6 +60,11 @@ select:focus-visible {
   display: none;
 }
 
+/* Modo simplificado para adulto mayor */
+body.senior-simplified .banner-register {
+  display: none;
+}
+
 /* Layout principal */
 .app-shell {
   display: flex;
@@ -199,14 +204,22 @@ select:focus-visible {
   font-weight: bold;
 }
 
-.pill-white {
+.pill-white-btn {
   background-color: var(--blanco);
   color: var(--negro);
   border: 1.5px solid var(--negro);
   border-radius: 999px;
-  padding: 6px 14px;
+  min-height: 40px;
+  padding: 0 14px;
+  font-family: Arial, sans-serif;
   font-size: 0.875rem;
   font-weight: bold;
+  cursor: pointer;
+}
+
+.pill-white-btn:hover {
+  background-color: var(--negro);
+  color: var(--blanco);
 }
 
 .workspace-content {
@@ -357,13 +370,27 @@ select:focus-visible {
   font-size: 0.85rem;
 }
 
-.tag-time {
+.reminder-rows li.is-done strong {
+  text-decoration: line-through;
+}
+
+.mini-check-btn {
+  min-height: 36px;
+  padding: 0 10px;
   background-color: var(--celeste-suave);
+  color: var(--negro);
   border: 1px solid var(--negro);
   border-radius: 6px;
-  padding: 3px 8px;
+  font-family: Arial, sans-serif;
   font-size: 0.8rem;
   font-weight: bold;
+  cursor: pointer;
+}
+
+.mini-check-btn:hover,
+.mini-check-btn.is-checked {
+  background-color: var(--negro);
+  color: var(--blanco);
 }
 
 .photo-placeholder {
@@ -391,11 +418,14 @@ select:focus-visible {
 
 .day-mini {
   background-color: var(--celeste-suave);
+  color: var(--negro);
   border: 1px solid var(--negro);
   border-radius: 8px;
   padding: 6px 4px;
   text-align: center;
+  font-family: Arial, sans-serif;
   font-size: 0.85rem;
+  cursor: pointer;
 }
 
 .day-mini span {
@@ -403,7 +433,8 @@ select:focus-visible {
   font-size: 0.75rem;
 }
 
-.day-mini.is-today {
+.day-mini.is-today,
+.day-mini:hover {
   background-color: var(--negro);
   color: var(--blanco);
 }
@@ -429,6 +460,28 @@ select:focus-visible {
 .horario-headline {
   font-size: 1.25rem;
   font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.editor-inline {
+  background-color: var(--celeste-suave);
+  border: 1.5px solid var(--negro);
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.editor-grid label {
+  display: block;
+  font-weight: bold;
+  font-size: 0.875rem;
   margin-bottom: 4px;
 }
 
@@ -493,6 +546,10 @@ select:focus-visible {
 .th-active {
   background-color: var(--negro) !important;
   color: var(--blanco);
+}
+
+.slot-toggleable {
+  cursor: pointer;
 }
 
 .cell-ocupado {
@@ -676,6 +733,10 @@ select:focus-visible {
     grid-template-columns: 1.45fr 1fr;
     gap: 16px;
     align-items: start;
+  }
+
+  .editor-grid {
+    grid-template-columns: 1fr 1fr;
   }
 
   .centers-grid {
