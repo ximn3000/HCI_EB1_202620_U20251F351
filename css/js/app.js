@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Menú móvil
+  // 1. Menú móvil y navegación activa
   const menuBtn = document.getElementById("mobile-menu-btn");
   const sidebar = document.getElementById("sidebar-nav");
   const sideLinks = document.querySelectorAll(".side-link");
@@ -23,37 +23,111 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Segmentos en Home
+  // 2. Segmentos (Adulto que trabaja / Adulto mayor / Centro médico)
   const segPills = document.querySelectorAll(".seg-pill");
   const topbarGreeting = document.getElementById("topbar-greeting");
+  const homeSubText = document.getElementById("home-sub-text");
+  const sidebarUserName = document.getElementById("sidebar-user-name");
 
   segPills.forEach((btn) => {
     btn.addEventListener("click", () => {
       segPills.forEach((b) => b.classList.remove("is-selected"));
       btn.classList.add("is-selected");
-      if (topbarGreeting) {
-        topbarGreeting.textContent = "Hola, Valeria · " + btn.dataset.seg;
+      const seg = btn.dataset.seg;
+
+      if (topbarGreeting) topbarGreeting.textContent = "Hola, Valeria · " + seg;
+      if (sidebarUserName) sidebarUserName.textContent = "Valeria · " + seg;
+
+      if (homeSubText) {
+        if (seg === "Adulto mayor") {
+          homeSubText.textContent = "Vista clara y asistida para adultos mayores con apoyo familiar.";
+        } else if (seg === "Centro médico") {
+          homeSubText.textContent = "Gestión de horarios laborales, disponibilidad y registro de centros.";
+        } else {
+          homeSubText.textContent = "Espacio para cuidar de ti y los tuyos.";
+        }
       }
     });
   });
 
-  // Editar horario laboral
-  const btnEditarHorario = document.getElementById("btn-editar-horario");
-  const horarioTexto = document.getElementById("horario-texto");
-  let horarioEditado = false;
+  // 3. Recordatorios interactivos y minicalendario semanal
+  const checkBtns = document.querySelectorAll(".mini-check-btn");
+  const reminderCount = document.getElementById("reminder-count");
 
-  if (btnEditarHorario && horarioTexto) {
+  function actualizarContadorRecordatorios() {
+    const pendientes = document.querySelectorAll('.mini-check-btn[data-done="false"]').length;
+    if (reminderCount) {
+      reminderCount.textContent = String(pendientes).padStart(2, "0");
+    }
+  }
+
+  checkBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const done = btn.dataset.done === "true";
+      btn.dataset.done = String(!done);
+      btn.textContent = !done ? "Listo" : "Marcar";
+      btn.classList.toggle("is-checked", !done);
+      btn.closest("li").classList.toggle("is-done", !done);
+      actualizarContadorRecordatorios();
+    });
+  });
+
+  const dayMiniBtns = document.querySelectorAll(".day-mini");
+  const miniDayDetail = document.getElementById("mini-day-detail");
+  dayMiniBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      dayMiniBtns.forEach((d) => d.classList.remove("is-today"));
+      btn.classList.add("is-today");
+      if (miniDayDetail && btn.dataset.dayInfo) {
+        miniDayDetail.textContent = btn.dataset.dayInfo;
+      }
+    });
+  });
+
+  // 4. Calendario: editar horario y alternar celdas (Ocupado / Cita / Libre)
+  const btnEditarHorario = document.getElementById("btn-editar-horario");
+  const editorHorarioBox = document.getElementById("editor-horario-box");
+  const btnGuardarHorario = document.getElementById("btn-guardar-horario");
+  const inputDias = document.getElementById("input-dias-laborales");
+  const inputHoras = document.getElementById("input-horas-laborales");
+  const horarioTexto = document.getElementById("horario-texto");
+
+  if (btnEditarHorario && editorHorarioBox) {
     btnEditarHorario.addEventListener("click", () => {
-      horarioEditado = !horarioEditado;
-      horarioTexto.textContent = horarioEditado
-        ? "Lunes a sábado · 8:00 a. m. a 4:00 p. m."
-        : "Lunes a viernes · 7:00 a. m. a 3:00 p. m.";
+      editorHorarioBox.classList.toggle("hidden");
     });
   }
 
-  // Buscar centros y registrar centro médico
+  if (btnGuardarHorario && horarioTexto && inputDias && inputHoras) {
+    btnGuardarHorario.addEventListener("click", () => {
+      const dias = inputDias.value.trim() || "Lunes a viernes";
+      const horas = inputHoras.value.trim() || "7:00 a. m. a 3:00 p. m.";
+      horarioTexto.textContent = dias + " · " + horas;
+      editorHorarioBox.classList.add("hidden");
+    });
+  }
+
+  const slotCells = document.querySelectorAll(".slot-toggleable");
+  slotCells.forEach((cell) => {
+    cell.addEventListener("click", () => {
+      if (cell.classList.contains("cell-ocupado")) {
+        cell.classList.remove("cell-ocupado");
+        cell.classList.add("cell-cita");
+        cell.textContent = "Cita";
+      } else if (cell.classList.contains("cell-cita")) {
+        cell.classList.remove("cell-cita");
+        cell.textContent = "";
+      } else {
+        cell.classList.add("cell-ocupado");
+        cell.textContent = "Ocupado";
+      }
+    });
+  });
+
+  // 5. Centros: filtro en vivo, reserva rápida y registro de centro médico
   const buscarCentro = document.getElementById("buscar-centro");
   const centerCards = document.querySelectorAll(".center-card");
+  const msgReservaCentro = document.getElementById("msg-reserva-centro");
 
   if (buscarCentro) {
     buscarCentro.addEventListener("input", () => {
@@ -64,6 +138,14 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
+
+  document.querySelectorAll(".btn-reservar-centro").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (msgReservaCentro) {
+        msgReservaCentro.textContent = "Disponibilidad consultada en " + btn.dataset.centro + ". Revisa tu Calendario para agendar.";
+      }
+    });
+  });
 
   const btnToggleRegistro = document.getElementById("btn-toggle-registro");
   const registroBox = document.getElementById("registro-centro-box");
@@ -93,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (!regEsp.value.trim()) {
-        errRegEsp.textContent = "Ingresa las especialidades y horario.";
+        errRegEsp.textContent = "Ingresa las especialidades y horario laboral.";
         ok = false;
       } else {
         errRegEsp.textContent = "";
@@ -106,44 +188,84 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Presupuesto: reportar gasto no realizado
-  const btnReportarGasto = document.getElementById("btn-reportar-gasto");
+  // 6. Presupuesto: reportar gasto no realizado y aplicar promoción
+  let saldoActual = 15;
   const presupuestoQueda = document.getElementById("presupuesto-queda");
   const homeSaldoBig = document.getElementById("home-saldo-big");
-  const msgReporteGasto = document.getElementById("msg-reporte-gasto");
-  let gastoReportado = false;
 
-  if (btnReportarGasto && presupuestoQueda && msgReporteGasto) {
+  function refrescarSaldo() {
+    const fmt = "S/ " + saldoActual.toFixed(2);
+    if (presupuestoQueda) presupuestoQueda.textContent = fmt;
+    if (homeSaldoBig) homeSaldoBig.textContent = fmt;
+  }
+
+  const btnReportarGasto = document.getElementById("btn-reportar-gasto");
+  const listaProximos = document.getElementById("lista-proximos-gastos");
+  const msgReporteGasto = document.getElementById("msg-reporte-gasto");
+
+  if (btnReportarGasto && msgReporteGasto) {
     btnReportarGasto.addEventListener("click", () => {
-      if (!gastoReportado) {
-        gastoReportado = true;
-        presupuestoQueda.textContent = "S/ 30.00";
-        if (homeSaldoBig) homeSaldoBig.textContent = "S/ 30.00";
-        msgReporteGasto.textContent = "Gasto no realizado reportado. Te quedan S/ 30.00.";
+      const ultimoGasto = listaProximos ? listaProximos.querySelector("li:last-child") : null;
+      if (ultimoGasto) {
+        const devuelto = Number(ultimoGasto.dataset.monto || 15);
+        saldoActual += devuelto;
+        ultimoGasto.remove();
+        refrescarSaldo();
+        msgReporteGasto.textContent = "Gasto no realizado reportado (+S/ " + devuelto + ".00 devueltos al saldo).";
       } else {
-        msgReporteGasto.textContent = "Este gasto ya fue reportado.";
+        msgReporteGasto.textContent = "No hay próximos gastos pendientes por reportar.";
       }
     });
   }
 
-  // Ajustes: tamaño de texto, adulto mayor y familia
+  const btnAplicarPromo = document.getElementById("btn-aplicar-promo");
+  const msgPromo = document.getElementById("msg-promo");
+  let promoAplicada = false;
+
+  if (btnAplicarPromo && msgPromo) {
+    btnAplicarPromo.addEventListener("click", () => {
+      if (!promoAplicada && saldoActual >= 10) {
+        promoAplicada = true;
+        saldoActual -= 10;
+        refrescarSaldo();
+        msgPromo.textContent = "Promoción Chequeo Bucal (S/ 10.00) aplicada a tu plan.";
+      } else if (promoAplicada) {
+        msgPromo.textContent = "Ya aplicaste esta promoción.";
+      } else {
+        msgPromo.textContent = "Saldo insuficiente para aplicar la promoción.";
+      }
+    });
+  }
+
+  // 7. Ajustes: tamaño de texto, situaciones adulto mayor y configuración familiar
   const sizeBtns = document.querySelectorAll(".size-btn");
   const btnSimplificar = document.getElementById("btn-toggle-simplificar");
   const btnFamilia = document.getElementById("btn-toggle-familia");
+  const sidebarFamilyBtn = document.getElementById("sidebar-family-btn");
+  const btnSwitchProfile = document.getElementById("btn-switch-profile");
   const selectPerfil = document.getElementById("select-perfil-ajustes");
+  const sidebarUserSub = document.getElementById("sidebar-user-sub");
   const resumenAjustes = document.getElementById("resumen-ajustes");
 
   let tamanoActual = "16px";
   let simplificadoActivo = true;
   let familiaActiva = true;
 
+  document.body.classList.add("senior-simplified");
+
   function actualizarResumenAjustes() {
-    if (!resumenAjustes) return;
+    document.body.classList.toggle("senior-simplified", simplificadoActivo);
     const perfil = selectPerfil ? selectPerfil.value : "Para mí (Valeria · Adulto)";
     const modoSimp = simplificadoActivo ? "Activado" : "Desactivado";
     const modoFam = familiaActiva ? "Familia habilitada" : "Solo personal";
-    resumenAjustes.textContent =
-      "Perfil: " + perfil + " · Texto: " + tamanoActual + " · Modo adulto mayor: " + modoSimp + " · " + modoFam + ".";
+
+    if (sidebarUserSub) {
+      sidebarUserSub.textContent = perfil;
+    }
+    if (resumenAjustes) {
+      resumenAjustes.textContent =
+        "Perfil: " + perfil + " · Texto: " + tamanoActual + " · Modo adulto mayor: " + modoSimp + " · " + modoFam + ".";
+    }
   }
 
   sizeBtns.forEach((btn) => {
@@ -175,4 +297,15 @@ document.addEventListener("DOMContentLoaded", () => {
   if (selectPerfil) {
     selectPerfil.addEventListener("change", actualizarResumenAjustes);
   }
+
+  function irAConfigFamilia() {
+    if (selectPerfil) {
+      selectPerfil.value = "Para mi familia (Adulto mayor asistido)";
+      actualizarResumenAjustes();
+    }
+    document.getElementById("sec-ajustes")?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  if (sidebarFamilyBtn) sidebarFamilyBtn.addEventListener("click", irAConfigFamilia);
+  if (btnSwitchProfile) btnSwitchProfile.addEventListener("click", irAConfigFamilia);
 });
