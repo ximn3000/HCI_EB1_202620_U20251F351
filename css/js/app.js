@@ -1,144 +1,178 @@
 document.addEventListener("DOMContentLoaded", () => {
   // Menú móvil
-  const menuBtn = document.getElementById("menu-btn");
-  const mainNav = document.getElementById("main-nav");
-  const navLinks = document.querySelectorAll(".nav-link");
+  const menuBtn = document.getElementById("mobile-menu-btn");
+  const sidebar = document.getElementById("sidebar-nav");
+  const sideLinks = document.querySelectorAll(".side-link");
 
-  if (menuBtn && mainNav) {
+  if (menuBtn && sidebar) {
     menuBtn.addEventListener("click", () => {
       const open = menuBtn.getAttribute("aria-expanded") === "true";
       menuBtn.setAttribute("aria-expanded", String(!open));
-      mainNav.classList.toggle("is-open", !open);
+      sidebar.classList.toggle("is-open", !open);
     });
 
-    navLinks.forEach((link) => {
+    sideLinks.forEach((link) => {
       link.addEventListener("click", () => {
-        if (window.innerWidth < 768) {
+        sideLinks.forEach((l) => l.classList.remove("is-active"));
+        link.classList.add("is-active");
+        if (window.innerWidth < 900) {
           menuBtn.setAttribute("aria-expanded", "false");
-          mainNav.classList.remove("is-open");
+          sidebar.classList.remove("is-open");
         }
       });
     });
   }
 
-  // Segmentos
-  const segBtns = document.querySelectorAll(".seg-btn");
-  segBtns.forEach((btn) => {
+  // Segmentos en Home
+  const segPills = document.querySelectorAll(".seg-pill");
+  const topbarGreeting = document.getElementById("topbar-greeting");
+
+  segPills.forEach((btn) => {
     btn.addEventListener("click", () => {
-      segBtns.forEach((b) => b.classList.remove("is-selected"));
+      segPills.forEach((b) => b.classList.remove("is-selected"));
       btn.classList.add("is-selected");
+      if (topbarGreeting) {
+        topbarGreeting.textContent = "Hola, Valeria · " + btn.dataset.seg;
+      }
     });
   });
 
-  // Calendario: editar horario laboral
+  // Editar horario laboral
   const btnEditarHorario = document.getElementById("btn-editar-horario");
-  const textoHorario = document.getElementById("texto-horario");
-  let horarioCambiado = false;
+  const horarioTexto = document.getElementById("horario-texto");
+  let horarioEditado = false;
 
-  if (btnEditarHorario && textoHorario) {
+  if (btnEditarHorario && horarioTexto) {
     btnEditarHorario.addEventListener("click", () => {
-      horarioCambiado = !horarioCambiado;
-      textoHorario.innerHTML = horarioCambiado
-        ? "<strong>Horario laboral:</strong> Lunes a sábado, 8:00 a. m. a 4:00 p. m."
-        : "<strong>Horario laboral:</strong> Lunes a viernes, 7:00 a. m. a 3:00 p. m.";
+      horarioEditado = !horarioEditado;
+      horarioTexto.textContent = horarioEditado
+        ? "Lunes a sábado · 8:00 a. m. a 4:00 p. m."
+        : "Lunes a viernes · 7:00 a. m. a 3:00 p. m.";
     });
   }
 
-  // Centros: buscar y registrar
+  // Buscar centros y registrar centro médico
   const buscarCentro = document.getElementById("buscar-centro");
-  const itemsCentro = document.querySelectorAll("#lista-centros li");
+  const centerCards = document.querySelectorAll(".center-card");
 
   if (buscarCentro) {
     buscarCentro.addEventListener("input", () => {
-      const q = buscarCentro.value.trim().toLowerCase();
-      itemsCentro.forEach((li) => {
-        const match = li.textContent.toLowerCase().includes(q);
-        li.classList.toggle("hidden-item", !match);
+      const term = buscarCentro.value.trim().toLowerCase();
+      centerCards.forEach((card) => {
+        const hay = (card.dataset.search || card.textContent).toLowerCase().includes(term);
+        card.classList.toggle("hidden", !hay);
       });
     });
   }
 
-  const formCentro = document.getElementById("form-centro");
-  const nombreCentro = document.getElementById("nombre-centro");
-  const especialidadCentro = document.getElementById("especialidad-centro");
-  const errCentro = document.getElementById("err-centro");
-  const errEsp = document.getElementById("err-esp");
-  const msgCentro = document.getElementById("msg-centro");
+  const btnToggleRegistro = document.getElementById("btn-toggle-registro");
+  const registroBox = document.getElementById("registro-centro-box");
+  const formRegistro = document.getElementById("form-registro-centro");
+  const regNombre = document.getElementById("reg-nombre");
+  const regEsp = document.getElementById("reg-esp");
+  const errRegNombre = document.getElementById("err-reg-nombre");
+  const errRegEsp = document.getElementById("err-reg-esp");
+  const msgRegCentro = document.getElementById("msg-reg-centro");
 
-  if (formCentro) {
-    formCentro.addEventListener("submit", (e) => {
+  if (btnToggleRegistro && registroBox) {
+    btnToggleRegistro.addEventListener("click", () => {
+      registroBox.classList.toggle("hidden");
+    });
+  }
+
+  if (formRegistro) {
+    formRegistro.addEventListener("submit", (e) => {
       e.preventDefault();
-      let valido = true;
+      let ok = true;
 
-      if (!nombreCentro.value.trim()) {
-        errCentro.textContent = "Escribe el nombre del centro médico.";
-        valido = false;
+      if (!regNombre.value.trim()) {
+        errRegNombre.textContent = "Ingresa el nombre del centro médico.";
+        ok = false;
       } else {
-        errCentro.textContent = "";
+        errRegNombre.textContent = "";
       }
 
-      if (!especialidadCentro.value.trim()) {
-        errEsp.textContent = "Escribe los servicios o especialidad.";
-        valido = false;
+      if (!regEsp.value.trim()) {
+        errRegEsp.textContent = "Ingresa las especialidades y horario.";
+        ok = false;
       } else {
-        errEsp.textContent = "";
+        errRegEsp.textContent = "";
       }
 
-      if (valido && msgCentro) {
-        msgCentro.textContent = "Centro registrado: " + nombreCentro.value.trim() + ".";
-        formCentro.reset();
+      if (ok && msgRegCentro) {
+        msgRegCentro.textContent = "Centro médico registrado: " + regNombre.value.trim() + ".";
+        formRegistro.reset();
       }
     });
   }
 
   // Presupuesto: reportar gasto no realizado
   const btnReportarGasto = document.getElementById("btn-reportar-gasto");
-  const saldoRestante = document.getElementById("saldo-restante");
-  const homeSaldo = document.getElementById("home-saldo");
-  const msgGasto = document.getElementById("msg-gasto");
-  let reportado = false;
+  const presupuestoQueda = document.getElementById("presupuesto-queda");
+  const homeSaldoBig = document.getElementById("home-saldo-big");
+  const msgReporteGasto = document.getElementById("msg-reporte-gasto");
+  let gastoReportado = false;
 
-  if (btnReportarGasto && saldoRestante && msgGasto) {
+  if (btnReportarGasto && presupuestoQueda && msgReporteGasto) {
     btnReportarGasto.addEventListener("click", () => {
-      if (!reportado) {
-        reportado = true;
-        saldoRestante.textContent = "S/ 30";
-        if (homeSaldo) homeSaldo.textContent = "S/ 30";
-        msgGasto.textContent = "Gasto no realizado reportado. Saldo actualizado a S/ 30.";
+      if (!gastoReportado) {
+        gastoReportado = true;
+        presupuestoQueda.textContent = "S/ 30.00";
+        if (homeSaldoBig) homeSaldoBig.textContent = "S/ 30.00";
+        msgReporteGasto.textContent = "Gasto no realizado reportado. Te quedan S/ 30.00.";
       } else {
-        msgGasto.textContent = "Este gasto ya fue reportado.";
+        msgReporteGasto.textContent = "Este gasto ya fue reportado.";
       }
     });
   }
 
   // Ajustes: tamaño de texto, adulto mayor y familia
-  const tamanoTexto = document.getElementById("tamano-texto");
-  const bloqueoAdultoMayor = document.getElementById("bloqueo-adulto-mayor");
-  const perfilConfig = document.getElementById("perfil-config");
-  const estadoAjustes = document.getElementById("estado-ajustes");
+  const sizeBtns = document.querySelectorAll(".size-btn");
+  const btnSimplificar = document.getElementById("btn-toggle-simplificar");
+  const btnFamilia = document.getElementById("btn-toggle-familia");
+  const selectPerfil = document.getElementById("select-perfil-ajustes");
+  const resumenAjustes = document.getElementById("resumen-ajustes");
 
-  function actualizarAjustes() {
-    if (!estadoAjustes) return;
-    const tamLabel = tamanoTexto ? tamanoTexto.options[tamanoTexto.selectedIndex].text : "Normal (16px)";
-    const protLabel = bloqueoAdultoMayor && bloqueoAdultoMayor.checked ? "Activada" : "Desactivada";
-    const perfLabel = perfilConfig ? perfilConfig.value : "Para mí (Valeria)";
+  let tamanoActual = "16px";
+  let simplificadoActivo = true;
+  let familiaActiva = true;
 
-    estadoAjustes.textContent =
-      "Activo: " + perfLabel + " · Texto: " + tamLabel + " · Protección adulto mayor: " + protLabel + ".";
+  function actualizarResumenAjustes() {
+    if (!resumenAjustes) return;
+    const perfil = selectPerfil ? selectPerfil.value : "Para mí (Valeria · Adulto)";
+    const modoSimp = simplificadoActivo ? "Activado" : "Desactivado";
+    const modoFam = familiaActiva ? "Familia habilitada" : "Solo personal";
+    resumenAjustes.textContent =
+      "Perfil: " + perfil + " · Texto: " + tamanoActual + " · Modo adulto mayor: " + modoSimp + " · " + modoFam + ".";
   }
 
-  if (tamanoTexto) {
-    tamanoTexto.addEventListener("change", () => {
-      document.documentElement.style.setProperty("--tamano-base", tamanoTexto.value);
-      actualizarAjustes();
+  sizeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tamanoActual = btn.dataset.size || "16px";
+      document.documentElement.style.setProperty("--font-size-base", tamanoActual);
+      actualizarResumenAjustes();
+    });
+  });
+
+  if (btnSimplificar) {
+    btnSimplificar.addEventListener("click", () => {
+      simplificadoActivo = !simplificadoActivo;
+      btnSimplificar.setAttribute("aria-pressed", String(simplificadoActivo));
+      btnSimplificar.textContent = simplificadoActivo ? "Activado" : "Desactivado";
+      actualizarResumenAjustes();
     });
   }
 
-  if (bloqueoAdultoMayor) {
-    bloqueoAdultoMayor.addEventListener("change", actualizarAjustes);
+  if (btnFamilia) {
+    btnFamilia.addEventListener("click", () => {
+      familiaActiva = !familiaActiva;
+      btnFamilia.setAttribute("aria-pressed", String(familiaActiva));
+      btnFamilia.textContent = familiaActiva ? "Configurar familia" : "Solo mi perfil";
+      actualizarResumenAjustes();
+    });
   }
 
-  if (perfilConfig) {
-    perfilConfig.addEventListener("change", actualizarAjustes);
+  if (selectPerfil) {
+    selectPerfil.addEventListener("change", actualizarResumenAjustes);
   }
 });
