@@ -20,8 +20,8 @@
       </div>
 
       <div class="profile-chip">
-        <strong>Valeria · Adulto</strong>
-        <span>Perfil activo · Familia</span>
+        <strong id="sidebar-user-name">Valeria · Adulto</strong>
+        <span id="sidebar-user-sub">Perfil activo · Familia</span>
       </div>
 
       <nav class="side-menu" aria-label="Navegación principal">
@@ -37,7 +37,7 @@
       <div class="sidebar-family-card">
         <strong>Cuidarte es mejor en compañía.</strong>
         <p>Configura tu red de apoyo y los perfiles de tu familia.</p>
-        <a href="#sec-ajustes" class="btn-dark-sm">Configurar familia</a>
+        <button type="button" class="btn-dark-sm" id="sidebar-family-btn">Configurar familia</button>
       </div>
 
       <div class="sidebar-footer">
@@ -62,7 +62,7 @@
         </div>
 
         <div class="topbar-right">
-          <span class="pill-white">Mi perfil y familia</span>
+          <button type="button" class="pill-white-btn" id="btn-switch-profile">Mi perfil y familia</button>
         </div>
       </header>
 
@@ -72,10 +72,10 @@
           <div class="screen-header-row">
             <div>
               <h1 id="h1-home">Hola, Valeria</h1>
-              <p class="screen-sub">Espacio para cuidar de ti y los tuyos.</p>
+              <p class="screen-sub" id="home-sub-text">Espacio para cuidar de ti y los tuyos.</p>
             </div>
             <div class="segment-bar" role="group" aria-label="Segmento de usuario">
-              <button type="button" class="seg-pill is-selected" data-seg="Adulto que trabaja">Adulto</button>
+              <button type="button" class="seg-pill is-selected" data-seg="Adulto que trabaja">Adulto que trabaja</button>
               <button type="button" class="seg-pill" data-seg="Adulto mayor">Adulto mayor</button>
               <button type="button" class="seg-pill" data-seg="Centro médico">Centro médico</button>
             </div>
@@ -86,29 +86,29 @@
               <article class="card-white">
                 <div class="card-head-line">
                   <h2>Recuerda que...</h2>
-                  <span class="badge-celeste">03</span>
+                  <span class="badge-celeste" id="reminder-count">03</span>
                 </div>
-                <ul class="reminder-rows">
+                <ul class="reminder-rows" id="lista-recordatorios">
                   <li>
                     <div>
                       <strong>Tratamiento bucal</strong>
                       <span>Mañana · 9:00 a. m.</span>
                     </div>
-                    <span class="tag-time">Mañana</span>
+                    <button type="button" class="mini-check-btn" data-done="false">Marcar</button>
                   </li>
                   <li>
                     <div>
                       <strong>Cita de podología</strong>
                       <span>Lunes · 4:00 p. m.</span>
                     </div>
-                    <span class="tag-time">Lunes</span>
+                    <button type="button" class="mini-check-btn" data-done="false">Marcar</button>
                   </li>
                   <li>
                     <div>
                       <strong>Programa Cuídate</strong>
                       <span>Martes · 7:00 a. m.</span>
                     </div>
-                    <span class="tag-time">Martes</span>
+                    <button type="button" class="mini-check-btn" data-done="false">Marcar</button>
                   </li>
                 </ul>
                 <a href="#sec-calendario" class="btn-dark-full">Ver en mi calendario</a>
@@ -119,16 +119,16 @@
                   <h3>Semana · 06 al 12 de diciembre</h3>
                   <span class="legend-inline">● Cita   ○ Ocupado</span>
                 </div>
-                <div class="week-mini-strip">
-                  <div class="day-mini"><span>D</span><strong>6</strong></div>
-                  <div class="day-mini"><span>L</span><strong>7</strong></div>
-                  <div class="day-mini"><span>M</span><strong>8</strong></div>
-                  <div class="day-mini is-today"><span>M</span><strong>9</strong></div>
-                  <div class="day-mini"><span>J</span><strong>10</strong></div>
-                  <div class="day-mini"><span>V</span><strong>11</strong></div>
-                  <div class="day-mini"><span>S</span><strong>12</strong></div>
+                <div class="week-mini-strip" role="group" aria-label="Selecciona un día de la semana">
+                  <button type="button" class="day-mini" data-day-info="Domingo 6 · Sin citas médicas"><span>D</span><strong>6</strong></button>
+                  <button type="button" class="day-mini" data-day-info="Lunes 7 · 16:00 Cita Podología · Bloque laboral ocupado"><span>L</span><strong>7</strong></button>
+                  <button type="button" class="day-mini" data-day-info="Martes 8 · 07:00 Programa Cuídate · Bloque laboral ocupado"><span>M</span><strong>8</strong></button>
+                  <button type="button" class="day-mini is-today" data-day-info="Miércoles 9 · 09:00 Tratamiento bucal · Bloque laboral ocupado"><span>M</span><strong>9</strong></button>
+                  <button type="button" class="day-mini" data-day-info="Jueves 10 · Bloque laboral ocupado"><span>J</span><strong>10</strong></button>
+                  <button type="button" class="day-mini" data-day-info="Viernes 11 · Bloque laboral ocupado"><span>V</span><strong>11</strong></button>
+                  <button type="button" class="day-mini" data-day-info="Sábado 12 · Disponible para agenda"><span>S</span><strong>12</strong></button>
                 </div>
-                <p class="foot-note">Pensado para ti, fuera del trabajo · Horario laboral: Lunes a viernes, 7:00 a. m. a 3:00 p. m.</p>
+                <p class="foot-note" id="mini-day-detail">Miércoles 9 · 09:00 Tratamiento bucal · Pensado para ti, fuera del trabajo.</p>
               </article>
             </div>
 
@@ -136,7 +136,7 @@
               <article class="card-white">
                 <span class="eyebrow-dark">RECOMENDADO PARA TI</span>
                 <div class="photo-placeholder" role="img" aria-label="Atención en centro médico de podología TuSalud">
-                  <span>Foto Centro Médico · Podología</span>
+                  <span>Foto Centro Médico · Podología TuSalud</span>
                 </div>
                 <h3>TuSalud — Podología</h3>
                 <p>Centro de podología con buenas recomendaciones de pacientes.</p>
@@ -166,7 +166,21 @@
           <article class="card-white">
             <span class="eyebrow-dark">TU HORARIO LABORAL</span>
             <p class="horario-headline" id="horario-texto">Lunes a viernes · 7:00 a. m. a 3:00 p. m.</p>
-            <p class="foot-note">Reservamos este rango para evitar cruces con tus citas.</p>
+            <p class="foot-note">Reservamos este rango para evitar cruces con tus citas. Haz clic en una celda para alternar Ocupado / Cita.</p>
+
+            <div class="editor-inline hidden" id="editor-horario-box">
+              <div class="editor-grid">
+                <div>
+                  <label for="input-dias-laborales">Días laborales</label>
+                  <input type="text" id="input-dias-laborales" class="input-clean" value="Lunes a viernes">
+                </div>
+                <div>
+                  <label for="input-horas-laborales">Rango horario</label>
+                  <input type="text" id="input-horas-laborales" class="input-clean" value="7:00 a. m. a 3:00 p. m.">
+                </div>
+              </div>
+              <button type="button" class="btn-dark-action" id="btn-guardar-horario">Guardar horario</button>
+            </div>
 
             <div class="calendar-toolbar">
               <h3>Tu semana · 06 al 12 de diciembre</h3>
@@ -181,55 +195,45 @@
                 <thead>
                   <tr>
                     <th scope="col">Hora</th>
-                    <th scope="col">D 6</th>
-                    <th scope="col">L 7</th>
-                    <th scope="col">M 8</th>
-                    <th scope="col" class="th-active">M 9</th>
-                    <th scope="col">J 10</th>
-                    <th scope="col">V 11</th>
-                    <th scope="col">S 12</th>
+                    <th scope="col">D</th>
+                    <th scope="col">L</th>
+                    <th scope="col">M</th>
+                    <th scope="col" class="th-active">M</th>
+                    <th scope="col">J</th>
+                    <th scope="col">V</th>
+                    <th scope="col">S</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>08:00</td>
-                    <td></td>
-                    <td class="cell-ocupado">Ocupado</td>
-                    <td class="cell-ocupado">Ocupado</td>
-                    <td class="cell-ocupado">Ocupado</td>
-                    <td class="cell-ocupado">Ocupado</td>
-                    <td class="cell-ocupado">Ocupado</td>
-                    <td></td>
+                    <td class="slot-toggleable"></td>
+                    <td class="slot-toggleable cell-ocupado">Ocupado</td>
+                    <td class="slot-toggleable cell-ocupado">Ocupado</td>
+                    <td class="slot-toggleable cell-ocupado">Ocupado</td>
+                    <td class="slot-toggleable cell-ocupado">Ocupado</td>
+                    <td class="slot-toggleable cell-ocupado">Ocupado</td>
+                    <td class="slot-toggleable"></td>
                   </tr>
                   <tr>
                     <td>09:00</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td class="cell-cita">Cita · Bucal</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <td class="slot-toggleable"></td>
+                    <td class="slot-toggleable"></td>
+                    <td class="slot-toggleable"></td>
+                    <td class="slot-toggleable cell-cita">Cita</td>
+                    <td class="slot-toggleable"></td>
+                    <td class="slot-toggleable"></td>
+                    <td class="slot-toggleable"></td>
                   </tr>
                   <tr>
-                    <td>16:00</td>
-                    <td></td>
-                    <td class="cell-cita">Cita · Podología</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                  </tr>
-                  <tr>
-                    <td>07:00 (Mar)</td>
-                    <td></td>
-                    <td></td>
-                    <td class="cell-cita">Cita · Cuídate</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <td>15:00</td>
+                    <td class="slot-toggleable"></td>
+                    <td class="slot-toggleable cell-cita">Cita</td>
+                    <td class="slot-toggleable"></td>
+                    <td class="slot-toggleable"></td>
+                    <td class="slot-toggleable"></td>
+                    <td class="slot-toggleable"></td>
+                    <td class="slot-toggleable"></td>
                   </tr>
                 </tbody>
               </table>
@@ -264,7 +268,7 @@
               </div>
               <h4>TuSalud</h4>
               <p>Podología · Medicina general</p>
-              <a href="#sec-calendario" class="btn-dark-full">Ver centro y disponibilidad</a>
+              <button type="button" class="btn-dark-full btn-reservar-centro" data-centro="TuSalud (Podología)">Ver centro y disponibilidad</button>
             </article>
 
             <article class="card-white center-card" data-search="mi bella odontologia prostodoncia chequeo bucal">
@@ -273,9 +277,10 @@
               </div>
               <h4>Mi Bella</h4>
               <p>Odontología · Prostodoncia</p>
-              <a href="#sec-presupuesto" class="btn-dark-full">Ver centro y disponibilidad</a>
+              <button type="button" class="btn-dark-full btn-reservar-centro" data-centro="Mi Bella (Odontología)">Ver centro y disponibilidad</button>
             </article>
           </div>
+          <p class="ok-line" id="msg-reserva-centro" role="status" aria-live="polite"></p>
 
           <article class="card-black banner-register">
             <div>
@@ -289,7 +294,7 @@
           </article>
 
           <article class="card-white hidden" id="registro-centro-box">
-            <h3>Registrar centro médico</h3>
+            <h3>Registrar o gestionar centro médico</h3>
             <form id="form-registro-centro" novalidate>
               <div class="form-row">
                 <label for="reg-nombre">Nombre del centro médico</label>
@@ -297,7 +302,7 @@
                 <p class="err-line" id="err-reg-nombre" role="alert"></p>
               </div>
               <div class="form-row">
-                <label for="reg-esp">Especialidades y horario de atención</label>
+                <label for="reg-esp">Especialidades y horario laboral</label>
                 <input type="text" id="reg-esp" class="input-clean" aria-describedby="err-reg-esp">
                 <p class="err-line" id="err-reg-esp" role="alert"></p>
               </div>
@@ -353,15 +358,15 @@
 
               <article class="card-white">
                 <h3>Tus próximos gastos</h3>
-                <ul class="money-rows">
-                  <li>
+                <ul class="money-rows" id="lista-proximos-gastos">
+                  <li data-monto="20">
                     <div>
                       <strong>Prótesis dental</strong>
                       <span>Próximo · Programado</span>
                     </div>
                     <strong>S/ 20.00</strong>
                   </li>
-                  <li>
+                  <li data-monto="15">
                     <div>
                       <strong>Cita podología</strong>
                       <span>Lunes · 4:00 p. m.</span>
@@ -382,7 +387,8 @@
                 </div>
                 <h3>Mi Bella</h3>
                 <p><strong>Chequeo bucal por S/ 10</strong> — Descuento cercano disponible para tu perfil.</p>
-                <a href="#sec-centros" class="btn-dark-full">Ver promoción</a>
+                <button type="button" class="btn-dark-full" id="btn-aplicar-promo">Aplicar promoción S/ 10</button>
+                <p class="ok-line" id="msg-promo" role="status" aria-live="polite"></p>
               </article>
             </div>
           </div>
