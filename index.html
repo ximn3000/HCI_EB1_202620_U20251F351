@@ -8,271 +8,442 @@
   <script src="./js/app.js" defer></script>
 </head>
 <body>
-  <header class="site-header" id="inicio">
-    <div class="container header-bar">
-      <div class="brand-area">
-        <a href="#inicio" class="brand-name">ConectaSalud</a>
-        <span class="greeting-pill">Hola Valeria</span>
+  <div class="app-shell">
+    <!-- Barra lateral izquierda (Desktop) / Menú desplegable (Móvil) -->
+    <aside class="sidebar" id="sidebar-nav" aria-label="Menú lateral de ConectaSalud">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span class="brand-title">ConectaSalud</span>
+        </div>
+        <p class="sidebar-sub">MÓDULOS DE SALUD Y CUIDADO</p>
       </div>
 
-      <button
-        type="button"
-        class="menu-btn"
-        id="menu-btn"
-        aria-expanded="false"
-        aria-controls="main-nav"
-      >
-        Menú
-      </button>
+      <div class="profile-chip">
+        <strong>Valeria · Adulto</strong>
+        <span>Perfil activo · Familia</span>
+      </div>
 
-      <nav class="main-nav" id="main-nav" aria-label="Menú principal">
-        <ul class="nav-list">
-          <li><a href="#home" class="nav-link">Home</a></li>
-          <li><a href="#calendario" class="nav-link">Calendario</a></li>
-          <li><a href="#centros" class="nav-link">Centros</a></li>
-          <li><a href="#presupuesto" class="nav-link">Presupuesto</a></li>
-          <li><a href="#ajustes" class="nav-link">Ajustes</a></li>
+      <nav class="side-menu" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#sec-home" class="side-link is-active" data-section="sec-home">Home</a></li>
+          <li><a href="#sec-calendario" class="side-link" data-section="sec-calendario">Calendario</a></li>
+          <li><a href="#sec-centros" class="side-link" data-section="sec-centros">Centros</a></li>
+          <li><a href="#sec-presupuesto" class="side-link" data-section="sec-presupuesto">Presupuesto</a></li>
+          <li><a href="#sec-ajustes" class="side-link" data-section="sec-ajustes">Ajustes</a></li>
         </ul>
       </nav>
-    </div>
-  </header>
 
-  <main>
-    <!-- 1. HOME -->
-    <section id="home" class="section-block" aria-labelledby="title-home">
-      <div class="container">
-        <h1 id="title-home">ConectaSalud</h1>
-
-        <div class="segment-switch" role="group" aria-label="Segmentos de usuario">
-          <button type="button" class="seg-btn is-selected" data-segment="Adulto que trabaja">Adulto que trabaja</button>
-          <button type="button" class="seg-btn" data-segment="Adulto mayor">Adulto mayor</button>
-          <button type="button" class="seg-btn" data-segment="Centro médico">Centro médico</button>
-        </div>
-
-        <div class="two-col">
-          <article class="white-card">
-            <h2>Recuerda que...</h2>
-            <ul class="item-list">
-              <li><strong>Tratamiento bucal</strong> — Mañana · 9:00 a. m.</li>
-              <li><strong>Cita de podología</strong> — Lunes · 4:00 p. m.</li>
-              <li><strong>Programa Cuídate</strong> — Martes · 7:00 a. m.</li>
-            </ul>
-
-            <h3>Minicalendario semanal</h3>
-            <table class="mini-grid" aria-label="Minicalendario semanal">
-              <thead>
-                <tr>
-                  <th>D</th>
-                  <th>L</th>
-                  <th>M</th>
-                  <th>M</th>
-                  <th>J</th>
-                  <th>V</th>
-                  <th>S</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>—</td>
-                  <td class="mark-cita">Cita</td>
-                  <td class="mark-ocupado">Ocupado</td>
-                  <td class="mark-ocupado">Ocupado</td>
-                  <td class="mark-cita">Cita</td>
-                  <td class="mark-ocupado">Ocupado</td>
-                  <td>—</td>
-                </tr>
-              </tbody>
-            </table>
-          </article>
-
-          <article class="white-card">
-            <h2>Centro médico recomendado</h2>
-            <div class="photo-box" role="img" aria-label="Foto del centro de podología TuSalud recomendado">
-              <span>TuSalud — Centro de Podología</span>
-            </div>
-            <p>Centro de podología con buenas recomendaciones de pacientes.</p>
-            <p class="budget-line">Presupuesto disponible: <strong id="home-saldo">S/ 15</strong></p>
-            <a href="#centros" class="action-btn">Ver centros</a>
-          </article>
-        </div>
+      <div class="sidebar-family-card">
+        <strong>Cuidarte es mejor en compañía.</strong>
+        <p>Configura tu red de apoyo y los perfiles de tu familia.</p>
+        <a href="#sec-ajustes" class="btn-dark-sm">Configurar familia</a>
       </div>
-    </section>
 
-    <!-- 2. CALENDARIO -->
-    <section id="calendario" class="section-block" aria-labelledby="title-calendario">
-      <div class="container">
-        <h2 id="title-calendario">Calendario</h2>
+      <div class="sidebar-footer">
+        <span>© ConectaSalud · Perú</span>
+      </div>
+    </aside>
 
-        <div class="white-card">
-          <div class="schedule-top">
-            <p id="texto-horario"><strong>Horario laboral:</strong> Lunes a viernes, 7:00 a. m. a 3:00 p. m.</p>
-            <button type="button" class="action-btn" id="btn-editar-horario">Editar</button>
+    <!-- Área principal derecha con fondo celeste -->
+    <div class="main-workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="sidebar-nav"
+          >
+            Menú
+          </button>
+          <span class="topbar-greeting" id="topbar-greeting">Hola, Valeria</span>
+        </div>
+
+        <div class="topbar-right">
+          <span class="pill-white">Mi perfil y familia</span>
+        </div>
+      </header>
+
+      <main class="workspace-content">
+        <!-- 1. HOME -->
+        <section id="sec-home" class="screen-section" aria-labelledby="h1-home">
+          <div class="screen-header-row">
+            <div>
+              <h1 id="h1-home">Hola, Valeria</h1>
+              <p class="screen-sub">Espacio para cuidar de ti y los tuyos.</p>
+            </div>
+            <div class="segment-bar" role="group" aria-label="Segmento de usuario">
+              <button type="button" class="seg-pill is-selected" data-seg="Adulto que trabaja">Adulto</button>
+              <button type="button" class="seg-pill" data-seg="Adulto mayor">Adulto mayor</button>
+              <button type="button" class="seg-pill" data-seg="Centro médico">Centro médico</button>
+            </div>
           </div>
 
-          <table class="mini-grid" aria-label="Grilla semanal de calendario">
-            <thead>
-              <tr>
-                <th>D</th>
-                <th>L</th>
-                <th>M</th>
-                <th>M</th>
-                <th>J</th>
-                <th>V</th>
-                <th>S</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>—</td>
-                <td class="mark-cita">Cita</td>
-                <td class="mark-ocupado">Ocupado</td>
-                <td class="mark-ocupado">Ocupado</td>
-                <td class="mark-ocupado">Ocupado</td>
-                <td class="mark-ocupado">Ocupado</td>
-                <td>—</td>
-              </tr>
-              <tr>
-                <td>—</td>
-                <td class="mark-ocupado">Ocupado</td>
-                <td class="mark-ocupado">Ocupado</td>
-                <td class="mark-ocupado">Ocupado</td>
-                <td class="mark-cita">Cita</td>
-                <td class="mark-ocupado">Ocupado</td>
-                <td>—</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+          <div class="home-grid">
+            <div class="home-left">
+              <article class="card-white">
+                <div class="card-head-line">
+                  <h2>Recuerda que...</h2>
+                  <span class="badge-celeste">03</span>
+                </div>
+                <ul class="reminder-rows">
+                  <li>
+                    <div>
+                      <strong>Tratamiento bucal</strong>
+                      <span>Mañana · 9:00 a. m.</span>
+                    </div>
+                    <span class="tag-time">Mañana</span>
+                  </li>
+                  <li>
+                    <div>
+                      <strong>Cita de podología</strong>
+                      <span>Lunes · 4:00 p. m.</span>
+                    </div>
+                    <span class="tag-time">Lunes</span>
+                  </li>
+                  <li>
+                    <div>
+                      <strong>Programa Cuídate</strong>
+                      <span>Martes · 7:00 a. m.</span>
+                    </div>
+                    <span class="tag-time">Martes</span>
+                  </li>
+                </ul>
+                <a href="#sec-calendario" class="btn-dark-full">Ver en mi calendario</a>
+              </article>
 
-    <!-- 3. CENTROS -->
-    <section id="centros" class="section-block" aria-labelledby="title-centros">
-      <div class="container">
-        <h2 id="title-centros">Centros</h2>
+              <article class="card-white">
+                <div class="card-head-line">
+                  <h3>Semana · 06 al 12 de diciembre</h3>
+                  <span class="legend-inline">● Cita   ○ Ocupado</span>
+                </div>
+                <div class="week-mini-strip">
+                  <div class="day-mini"><span>D</span><strong>6</strong></div>
+                  <div class="day-mini"><span>L</span><strong>7</strong></div>
+                  <div class="day-mini"><span>M</span><strong>8</strong></div>
+                  <div class="day-mini is-today"><span>M</span><strong>9</strong></div>
+                  <div class="day-mini"><span>J</span><strong>10</strong></div>
+                  <div class="day-mini"><span>V</span><strong>11</strong></div>
+                  <div class="day-mini"><span>S</span><strong>12</strong></div>
+                </div>
+                <p class="foot-note">Pensado para ti, fuera del trabajo · Horario laboral: Lunes a viernes, 7:00 a. m. a 3:00 p. m.</p>
+              </article>
+            </div>
 
-        <div class="two-col">
-          <article class="white-card">
-            <h3>Buscar y recomendaciones</h3>
-            <label for="buscar-centro" class="field-label">Buscar centro médico o especialidad</label>
-            <input type="text" id="buscar-centro" class="text-field" placeholder="Ej. Podología, Dental, TuSalud">
+            <div class="home-right">
+              <article class="card-white">
+                <span class="eyebrow-dark">RECOMENDADO PARA TI</span>
+                <div class="photo-placeholder" role="img" aria-label="Atención en centro médico de podología TuSalud">
+                  <span>Foto Centro Médico · Podología</span>
+                </div>
+                <h3>TuSalud — Podología</h3>
+                <p>Centro de podología con buenas recomendaciones de pacientes.</p>
+                <a href="#sec-centros" class="btn-dark-full">Ver centro y horarios</a>
+              </article>
 
-            <ul class="item-list" id="lista-centros">
-              <li data-nombre="TuSalud Podología"><strong>TuSalud Podología</strong> — Recomendado · Citas y atención general</li>
-              <li data-nombre="Clínica Dental Norte"><strong>Clínica Dental Norte</strong> — Limpieza, extracción y prótesis</li>
-              <li data-nombre="Centro Cuídate Integral"><strong>Centro Cuídate Integral</strong> — Programas preventivos y adulto mayor</li>
-            </ul>
+              <article class="card-black">
+                <span class="eyebrow-light">DISPONIBLE HOY</span>
+                <div class="balance-big" id="home-saldo-big">S/ 15.00</div>
+                <p class="balance-sub">Saldo restante tras próximos gastos</p>
+                <a href="#sec-presupuesto" class="btn-white-full">Revisar presupuesto</a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CALENDARIO -->
+        <section id="sec-calendario" class="screen-section" aria-labelledby="h2-calendario">
+          <div class="screen-header-row">
+            <div>
+              <h2 id="h2-calendario">Calendario</h2>
+              <p class="screen-sub">Organiza tu semana sin cruces laborales.</p>
+            </div>
+            <button type="button" class="btn-white-action" id="btn-editar-horario">Editar</button>
+          </div>
+
+          <article class="card-white">
+            <span class="eyebrow-dark">TU HORARIO LABORAL</span>
+            <p class="horario-headline" id="horario-texto">Lunes a viernes · 7:00 a. m. a 3:00 p. m.</p>
+            <p class="foot-note">Reservamos este rango para evitar cruces con tus citas.</p>
+
+            <div class="calendar-toolbar">
+              <h3>Tu semana · 06 al 12 de diciembre</h3>
+              <div class="cal-legend">
+                <span><i class="box-celeste"></i> Ocupado</span>
+                <span><i class="box-negro"></i> Cita</span>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="week-grid" aria-label="Calendario semanal de citas y bloques ocupados">
+                <thead>
+                  <tr>
+                    <th scope="col">Hora</th>
+                    <th scope="col">D 6</th>
+                    <th scope="col">L 7</th>
+                    <th scope="col">M 8</th>
+                    <th scope="col" class="th-active">M 9</th>
+                    <th scope="col">J 10</th>
+                    <th scope="col">V 11</th>
+                    <th scope="col">S 12</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>08:00</td>
+                    <td></td>
+                    <td class="cell-ocupado">Ocupado</td>
+                    <td class="cell-ocupado">Ocupado</td>
+                    <td class="cell-ocupado">Ocupado</td>
+                    <td class="cell-ocupado">Ocupado</td>
+                    <td class="cell-ocupado">Ocupado</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>09:00</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="cell-cita">Cita · Bucal</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>16:00</td>
+                    <td></td>
+                    <td class="cell-cita">Cita · Podología</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>07:00 (Mar)</td>
+                    <td></td>
+                    <td></td>
+                    <td class="cell-cita">Cita · Cuídate</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- 3. CENTROS -->
+        <section id="sec-centros" class="screen-section" aria-labelledby="h2-centros">
+          <div class="screen-header-row">
+            <div>
+              <h2 id="h2-centros">Centros</h2>
+              <p class="screen-sub">Encuentra y conecta con centros de atención de confianza.</p>
+            </div>
+          </div>
+
+          <div class="card-white search-card">
+            <label for="buscar-centro" class="sr-only">Buscar por centro o especialidad</label>
+            <input
+              type="text"
+              id="buscar-centro"
+              class="input-clean"
+              placeholder="Buscar por centro o especialidad (ej. Podología, Dental, Cuídate)"
+            >
+          </div>
+
+          <h3>Recomendados para ti</h3>
+          <div class="centers-grid" id="lista-centros">
+            <article class="card-white center-card" data-search="tusalud podologia medicina general">
+              <div class="photo-placeholder" role="img" aria-label="Recepción y atención en centro médico TuSalud">
+                <span>TuSalud · Podología</span>
+              </div>
+              <h4>TuSalud</h4>
+              <p>Podología · Medicina general</p>
+              <a href="#sec-calendario" class="btn-dark-full">Ver centro y disponibilidad</a>
+            </article>
+
+            <article class="card-white center-card" data-search="mi bella odontologia prostodoncia chequeo bucal">
+              <div class="photo-placeholder" role="img" aria-label="Atención odontológica en centro Mi Bella">
+                <span>Mi Bella · Odontología</span>
+              </div>
+              <h4>Mi Bella</h4>
+              <p>Odontología · Prostodoncia</p>
+              <a href="#sec-presupuesto" class="btn-dark-full">Ver centro y disponibilidad</a>
+            </article>
+          </div>
+
+          <article class="card-black banner-register">
+            <div>
+              <span class="eyebrow-light">¿TIENES UN CENTRO MÉDICO?</span>
+              <h3>Conecta con más personas.</h3>
+              <p>Registra tu centro y gestiona horarios y citas.</p>
+            </div>
+            <div class="banner-actions">
+              <button type="button" class="btn-white-action" id="btn-toggle-registro">+ Registrar centro</button>
+            </div>
           </article>
 
-          <article class="white-card">
-            <h3>Registrar o gestionar centro médico</h3>
-            <form id="form-centro" novalidate>
-              <label for="nombre-centro" class="field-label">Nombre del centro médico</label>
-              <input type="text" id="nombre-centro" class="text-field" aria-describedby="err-centro">
-              <p class="err-text" id="err-centro" role="alert"></p>
-
-              <label for="especialidad-centro" class="field-label">Servicios / especialidad</label>
-              <input type="text" id="especialidad-centro" class="text-field" aria-describedby="err-esp">
-              <p class="err-text" id="err-esp" role="alert"></p>
-
-              <button type="submit" class="action-btn">Registrar centro médico</button>
-              <p class="msg-ok" id="msg-centro" role="status" aria-live="polite"></p>
+          <article class="card-white hidden" id="registro-centro-box">
+            <h3>Registrar centro médico</h3>
+            <form id="form-registro-centro" novalidate>
+              <div class="form-row">
+                <label for="reg-nombre">Nombre del centro médico</label>
+                <input type="text" id="reg-nombre" class="input-clean" aria-describedby="err-reg-nombre">
+                <p class="err-line" id="err-reg-nombre" role="alert"></p>
+              </div>
+              <div class="form-row">
+                <label for="reg-esp">Especialidades y horario de atención</label>
+                <input type="text" id="reg-esp" class="input-clean" aria-describedby="err-reg-esp">
+                <p class="err-line" id="err-reg-esp" role="alert"></p>
+              </div>
+              <button type="submit" class="btn-dark-action">Guardar centro médico</button>
+              <p class="ok-line" id="msg-reg-centro" role="status" aria-live="polite"></p>
             </form>
           </article>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- 4. PRESUPUESTO -->
-    <section id="presupuesto" class="section-block" aria-labelledby="title-presupuesto">
-      <div class="container">
-        <h2 id="title-presupuesto">Presupuesto</h2>
-
-        <div class="two-col">
-          <article class="white-card">
-            <h3>Gastos realizados</h3>
-            <ul class="money-list">
-              <li><span>Limpieza bucal</span> <strong>S/ 45</strong></li>
-              <li><span>Extracción dental</span> <strong>S/ 120</strong></li>
-            </ul>
-
-            <h3>Tus próximos gastos</h3>
-            <ul class="money-list">
-              <li><span>Prótesis dental</span> <strong>S/ 20</strong></li>
-              <li><span>Cita podología</span> <strong>S/ 15</strong></li>
-            </ul>
-
-            <p class="budget-line">Saldo restante: <strong id="saldo-restante">S/ 15</strong></p>
-          </article>
-
-          <article class="white-card">
-            <h3>Promoción cercana</h3>
-            <div class="photo-box" role="img" aria-label="Foto de promoción de chequeo bucal en centro cercano">
-              <span>Foto — Chequeo Bucal S/ 10</span>
+        <!-- 4. PRESUPUESTO -->
+        <section id="sec-presupuesto" class="screen-section" aria-labelledby="h2-presupuesto">
+          <div class="screen-header-row">
+            <div>
+              <h2 id="h2-presupuesto">Presupuesto</h2>
+              <p class="screen-sub">Administra tus cuidados con claridad.</p>
             </div>
-            <p>Centro cercano con descuento en chequeo bucal a S/ 10.</p>
+          </div>
 
-            <button type="button" class="action-btn" id="btn-reportar-gasto">Reportar gasto no realizado</button>
-            <p class="msg-ok" id="msg-gasto" role="status" aria-live="polite"></p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. AJUSTES -->
-    <section id="ajustes" class="section-block" aria-labelledby="title-ajustes">
-      <div class="container">
-        <h2 id="title-ajustes">Ajustes</h2>
-
-        <div class="two-col">
-          <article class="white-card">
-            <h3>Tamaño de texto y adulto mayor</h3>
-
-            <label for="tamano-texto" class="field-label">Aumentar tamaño de texto</label>
-            <select id="tamano-texto" class="text-field">
-              <option value="16px">Normal (16px)</option>
-              <option value="18px">Grande (18px)</option>
-              <option value="21px">Muy grande (21px)</option>
-            </select>
-
-            <label class="check-row">
-              <input type="checkbox" id="bloqueo-adulto-mayor" checked>
-              <span>Bloquear o simplificar situaciones que los adultos mayores no pueden realizar solos</span>
-            </label>
+          <article class="card-black budget-hero-card">
+            <div class="budget-hero-col">
+              <span class="eyebrow-light">PRESUPUESTO INICIAL</span>
+              <div class="balance-big">S/ 215.00</div>
+              <span class="mini-muted">Saldo total asignado</span>
+            </div>
+            <div class="budget-hero-col budget-divider">
+              <span class="eyebrow-light">TE QUEDAN</span>
+              <div class="balance-big" id="presupuesto-queda">S/ 15.00</div>
+              <span class="mini-muted">Después de próximos gastos</span>
+            </div>
           </article>
 
-          <article class="white-card">
-            <h3>Configurar para uno mismo y para la familia</h3>
+          <div class="budget-two-col">
+            <div class="budget-left">
+              <article class="card-white">
+                <h3>Gastos realizados</h3>
+                <ul class="money-rows">
+                  <li>
+                    <div>
+                      <strong>Limpieza bucal</strong>
+                      <span>Clínica · Realizado</span>
+                    </div>
+                    <strong>S/ 45.00</strong>
+                  </li>
+                  <li>
+                    <div>
+                      <strong>Extracción dental</strong>
+                      <span>Clínica · Realizado</span>
+                    </div>
+                    <strong>S/ 120.00</strong>
+                  </li>
+                </ul>
+              </article>
 
-            <label for="perfil-config" class="field-label">Perfil activo a configurar</label>
-            <select id="perfil-config" class="text-field">
-              <option value="Para mí (Valeria)">Para mí (Valeria)</option>
-              <option value="Para mi familia — Adulto mayor">Para mi familia — Adulto mayor</option>
-              <option value="Para mi familia — Integrante del hogar">Para mi familia — Integrante del hogar</option>
-            </select>
+              <article class="card-white">
+                <h3>Tus próximos gastos</h3>
+                <ul class="money-rows">
+                  <li>
+                    <div>
+                      <strong>Prótesis dental</strong>
+                      <span>Próximo · Programado</span>
+                    </div>
+                    <strong>S/ 20.00</strong>
+                  </li>
+                  <li>
+                    <div>
+                      <strong>Cita podología</strong>
+                      <span>Lunes · 4:00 p. m.</span>
+                    </div>
+                    <strong>S/ 15.00</strong>
+                  </li>
+                </ul>
+              </article>
 
-            <p class="msg-ok" id="estado-ajustes" role="status" aria-live="polite">
-              Activo: Para mí (Valeria) · Texto: Normal (16px) · Protección adulto mayor: Activada.
-            </p>
+              <button type="button" class="btn-white-full" id="btn-reportar-gasto">Reportar gasto no realizado</button>
+              <p class="ok-line" id="msg-reporte-gasto" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="budget-right">
+              <article class="card-white">
+                <div class="photo-placeholder" role="img" aria-label="Promoción de chequeo bucal en Mi Bella">
+                  <span>Foto Promoción · Chequeo Bucal</span>
+                </div>
+                <h3>Mi Bella</h3>
+                <p><strong>Chequeo bucal por S/ 10</strong> — Descuento cercano disponible para tu perfil.</p>
+                <a href="#sec-centros" class="btn-dark-full">Ver promoción</a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. AJUSTES -->
+        <section id="sec-ajustes" class="screen-section" aria-labelledby="h2-ajustes">
+          <div class="screen-header-row">
+            <div>
+              <h2 id="h2-ajustes">Ajustes</h2>
+              <p class="screen-sub">Elige cómo quieres usar ConectaSalud.</p>
+            </div>
+          </div>
+
+          <article class="card-white">
+            <span class="eyebrow-dark">ESCRIBE CON TU PROPIA EXPERIENCIA</span>
+            <h3>Leer con comodidad</h3>
+            <p>Aumenta el texto de lectura en cualquier momento.</p>
+
+            <div class="size-buttons" role="group" aria-label="Tamaño de letra">
+              <button type="button" class="btn-white-action size-btn" data-size="16px">A- Estándar</button>
+              <button type="button" class="btn-dark-action size-btn" data-size="20px">A+ Aumentar tamaño</button>
+            </div>
+            <p class="foot-note">Tip: Puedes cambiarlo en cualquier momento desde aquí.</p>
           </article>
-        </div>
-      </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container footer-bar">
-      <span>ConectaSalud</span>
-      <nav aria-label="Menú inferior">
-        <ul class="footer-nav">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#calendario">Calendario</a></li>
-          <li><a href="#centros">Centros</a></li>
-          <li><a href="#presupuesto">Presupuesto</a></li>
-          <li><a href="#ajustes">Ajustes</a></li>
-        </ul>
-      </nav>
+          <article class="card-white">
+            <span class="eyebrow-dark">MÁS SIMPLE, MÁS SEGURO</span>
+            <h3>Para las situaciones que prefieres no realizar a solas</h3>
+
+            <div class="setting-row">
+              <div>
+                <strong>Simplificar tu experiencia</strong>
+                <p>Oculta o simplifica acciones avanzadas o difíciles para adultos mayores.</p>
+              </div>
+              <button type="button" class="btn-dark-action" id="btn-toggle-simplificar" aria-pressed="true">Activado</button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>Pedir ayuda a un familiar</strong>
+                <p>Permite que el adulto configure tanto para sí mismo como para su familia.</p>
+              </div>
+              <button type="button" class="btn-white-action" id="btn-toggle-familia" aria-pressed="true">Configurar familia</button>
+            </div>
+
+            <div class="family-selector-box">
+              <label for="select-perfil-ajustes"><strong>Configurar perfil para:</strong></label>
+              <select id="select-perfil-ajustes" class="input-clean">
+                <option value="Para mí (Valeria · Adulto)">Para mí (Valeria · Adulto)</option>
+                <option value="Para mi familia (Adulto mayor asistido)">Para mi familia (Adulto mayor asistido)</option>
+                <option value="Para mi familia (Integrante del hogar)">Para mi familia (Integrante del hogar)</option>
+              </select>
+              <p class="ok-line" id="resumen-ajustes" role="status" aria-live="polite">
+                Perfil: Para mí (Valeria · Adulto) · Texto: 16px · Modo seguro adulto mayor: Activado.
+              </p>
+            </div>
+          </article>
+        </section>
+      </main>
     </div>
-  </footer>
+  </div>
 </body>
 </html>
