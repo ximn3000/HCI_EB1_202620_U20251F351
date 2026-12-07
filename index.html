@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConectaSalud — Servicios Médicos y Citas</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#inicio" class="brand-logo">ConectaSalud</a>
+        <span class="user-greeting">Hola, Valeria</span>
+      </div>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Abrir o cerrar menú de navegación"
+      >
+        Menú
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#inicio" class="nav-link">Home</a></li>
+          <li><a href="#calendario-presupuesto" class="nav-link">Calendario</a></li>
+          <li><a href="#flujo-cita" class="nav-link">Centros</a></li>
+          <li><a href="#calendario-presupuesto" class="nav-link">Presupuesto</a></li>
+          <li><a href="#ajustes-contacto" class="nav-link">Ajustes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECCIÓN 1: HOME, RECORDATORIOS Y CENTROS RECOMENDADOS -->
+    <section id="sec-home" class="page-section" aria-labelledby="h1-home">
+      <div class="container">
+        <div class="section-header">
+          <h1 id="h1-home">ConectaSalud: Citas Médicas y Cuidado Familiar</h1>
+          <p class="lead-text">
+            Plataforma de servicios médicos para adultos que trabajan, adultos mayores y centros médicos. Organiza recordatorios, agenda citas y controla tu presupuesto en un solo lugar.
+          </p>
+        </div>
+
+        <div class="grid-two-col">
+          <article class="card surface-secondary">
+            <h2>Recuerda que...</h2>
+            <p class="card-subtitle">Próximos avisos y programas activos</p>
+            <ul class="reminder-list">
+              <li>
+                <strong>Tratamiento bucal</strong> — Mañana, 9:00 a. m.
+              </li>
+              <li>
+                <strong>Cita de podología</strong> — Lunes, 4:00 p. m.
+              </li>
+              <li>
+                <strong>Programa "Cuídate"</strong> — Martes, 7:00 a. m.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card surface-secondary">
+            <h2>Centro recomendado: TuSalud Podología</h2>
+            <div class="media-placeholder" role="img" aria-label="Marcador visual del centro de podología TuSalud con buenas reseñas">
+              <span>TuSalud — Centro de Podología Recomendado</span>
+            </div>
+            <p>
+              Centro de podología con buenas reseñas de pacientes y atención cercana para adultos y adultos mayores.
+            </p>
+            <a href="#flujo-cita" class="btn-primary">Reservar en este centro</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: CALENDARIO Y PRESUPUESTO -->
+    <section id="calendario-presupuesto" class="page-section" aria-labelledby="h2-cal-pres">
+      <div class="container">
+        <h2 id="h2-cal-pres">Calendario Laboral y Presupuesto Médico</h2>
+
+        <div class="grid-two-col">
+          <article class="card surface-secondary">
+            <h3>Calendario y Horario Laboral</h3>
+            <p id="horario-actual">Horario laboral establecido: Lunes a Viernes, 7:00 a. m. – 3:00 p. m.</p>
+            <button type="button" class="btn-primary" id="btn-editar-horario">Editar horario</button>
+
+            <div class="table-wrap">
+              <table class="calendar-table" aria-label="Grilla semanal de disponibilidad">
+                <thead>
+                  <tr>
+                    <th scope="col">D</th>
+                    <th scope="col">L</th>
+                    <th scope="col">M</th>
+                    <th scope="col">M</th>
+                    <th scope="col">J</th>
+                    <th scope="col">V</th>
+                    <th scope="col">S</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>—</td>
+                    <td class="slot-cita">Cita</td>
+                    <td class="slot-ocupado">Ocupado</td>
+                    <td class="slot-ocupado">Ocupado</td>
+                    <td class="slot-ocupado">Ocupado</td>
+                    <td class="slot-ocupado">Ocupado</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td>—</td>
+                    <td class="slot-ocupado">Ocupado</td>
+                    <td class="slot-ocupado">Ocupado</td>
+                    <td class="slot-ocupado">Ocupado</td>
+                    <td class="slot-cita">Cita</td>
+                    <td class="slot-ocupado">Ocupado</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card surface-secondary">
+            <h3>Presupuesto Disponible</h3>
+            <p class="budget-balance">Te queda: <strong id="saldo-restante">S/ 15</strong> (Saldo inicial: S/ 215)</p>
+
+            <h4>Gastos realizados</h4>
+            <ul class="expense-list">
+              <li><span>Limpieza bucal</span> <strong>S/ 45</strong></li>
+              <li><span>Extracción dental</span> <strong>S/ 120</strong></li>
+            </ul>
+
+            <h4>Tus próximos gastos</h4>
+            <ul class="expense-list">
+              <li><span>Prótesis dental</span> <strong>S/ 20</strong></li>
+              <li><span>Cita podología</span> <strong>S/ 15</strong></li>
+            </ul>
+
+            <div class="promo-box">
+              <div class="media-placeholder media-small" role="img" aria-label="Promoción de chequeo bucal en clínica cercana">
+                <span>Promo Chequeo Bucal — S/ 10</span>
+              </div>
+              <p>
+                <strong>Clínica cercana:</strong> ofrece descuento en chequeo bucal a S/ 10 cerca de tu ubicación.
+              </p>
+            </div>
+
+            <button type="button" class="btn-primary" id="btn-reportar-gasto">Reportar gasto no realizado</button>
+            <p class="status-note" id="estado-reporte" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: FLUJO PRINCIPAL DE 3 PASOS (RESERVA Y SEGMENTOS) -->
+    <section id="flujo-cita" class="page-section" aria-labelledby="h2-flujo">
+      <div class="container">
+        <h2 id="h2-flujo">Flujo de Reserva y Gestión por Segmento</h2>
+        <p class="lead-text">
+          Completa los 3 pasos para programar una atención para ti, para un familiar/adulto mayor o registrar un centro médico.
+        </p>
+
+        <div class="stepper-indicator" aria-label="Progreso del flujo en 3 pasos">
+          <span class="step-badge is-active" data-step-indicator="1">Paso 1: Segmento y Servicio</span>
+          <span class="step-badge" data-step-indicator="2">Paso 2: Datos de Atención</span>
+          <span class="step-badge" data-step-indicator="3">Paso 3: Confirmación</span>
+        </div>
+
+        <form id="flow-form" class="card surface-secondary wizard-form" novalidate>
+          <!-- PASO 1 -->
+          <fieldset class="wizard-step" data-step="1">
+            <legend>Paso 1: Elegir segmento, perfil y servicio médico</legend>
+
+            <div class="form-group">
+              <label for="segmento-select">Segmento de usuario</label>
+              <select id="segmento-select" name="segmento" aria-describedby="err-segmento">
+                <option value="">Selecciona un segmento</option>
+                <option value="Adulto que trabaja">Adulto que trabaja (gestión propia y familiar)</option>
+                <option value="Adulto mayor">Adulto mayor (vista simplificada y asistida)</option>
+                <option value="Centro médico">Centro médico (registro y horarios)</option>
+              </select>
+              <p class="error-msg" id="err-segmento" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="perfil-beneficiario">¿Para quién es la configuración o cita?</label>
+              <select id="perfil-beneficiario" name="beneficiario" aria-describedby="err-beneficiario">
+                <option value="">Selecciona una opción</option>
+                <option value="Para mí (Valeria)">Para mí (Valeria)</option>
+                <option value="Para mi familia / Adulto mayor">Para mi familia / Adulto mayor</option>
+                <option value="Registro de centro médico">Registro de centro médico</option>
+              </select>
+              <p class="error-msg" id="err-beneficiario" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="servicio-select">Servicio o centro médico</label>
+              <select id="servicio-select" name="servicio" aria-describedby="err-servicio">
+                <option value="">Selecciona un servicio</option>
+                <option value="Podología — TuSalud">Podología — TuSalud</option>
+                <option value="Odontología y Limpieza Bucal">Odontología y Limpieza Bucal</option>
+                <option value="Programa Cuídate y Control General">Programa Cuídate y Control General</option>
+              </select>
+              <p class="error-msg" id="err-servicio" role="alert"></p>
+            </div>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn-primary" id="btn-next-1">Siguiente</button>
+            </div>
+          </fieldset>
+
+          <!-- PASO 2 -->
+          <fieldset class="wizard-step hidden" data-step="2">
+            <legend>Paso 2: Ingresar datos de fecha, horario y contacto</legend>
+
+            <div class="form-group">
+              <label for="nombre-paciente">Nombre completo o nombre del centro médico</label>
+              <input
+                type="text"
+                id="nombre-paciente"
+                name="nombrePaciente"
+                placeholder="Ej. Valeria Mendoza o Clínica TuSalud"
+                aria-describedby="err-nombre"
+              >
+              <p class="error-msg" id="err-nombre" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="fecha-cita">Fecha preferida</label>
+              <input
+                type="date"
+                id="fecha-cita"
+                name="fechaCita"
+                aria-describedby="err-fecha"
+              >
+              <p class="error-msg" id="err-fecha" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="horario-cita">Franja horaria (laboral 7:00 a. m. – 3:00 p. m. o extensión)</label>
+              <input
+                type="text"
+                id="horario-cita"
+                name="horarioCita"
+                placeholder="Ej. Lunes 10:00 a. m."
+                aria-describedby="err-horario"
+              >
+              <p class="error-msg" id="err-horario" role="alert"></p>
+            </div>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn-secondary" id="btn-prev-2">Atrás</button>
+              <button type="button" class="btn-primary" id="btn-next-2">Siguiente</button>
+            </div>
+          </fieldset>
+
+          <!-- PASO 3 -->
+          <fieldset class="wizard-step hidden" data-step="3">
+            <legend>Paso 3: Confirmar solicitud o registro</legend>
+
+            <div class="summary-box" id="resumen-paso-3">
+              <p>Revisa tus datos antes de confirmar.</p>
+            </div>
+
+            <div class="form-group checkbox-group">
+              <input
+                type="checkbox"
+                id="confirmar-check"
+                name="confirmarCheck"
+                aria-describedby="err-confirmar"
+              >
+              <label for="confirmar-check">Confirmo que los datos son correctos y deseo guardar en ConectaSalud.</label>
+              <p class="error-msg" id="err-confirmar" role="alert"></p>
+            </div>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn-secondary" id="btn-prev-3">Atrás</button>
+              <button type="submit" class="btn-primary" id="btn-confirmar">Confirmar</button>
+            </div>
+          </fieldset>
+
+          <div class="confirmation-banner hidden" id="mensaje-confirmacion" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: AJUSTES Y CONTACTO -->
+    <section id="ajustes-contacto" class="page-section" aria-labelledby="h2-ajustes">
+      <div class="container">
+        <h2 id="h2-ajustes">Ajustes de Accesibilidad, Familia y Contacto</h2>
+
+        <div class="grid-two-col">
+          <article class="card surface-secondary">
+            <h3>Ajustes de Tamaño, Adulto Mayor y Familia</h3>
+
+            <div class="form-group">
+              <label for="font-size-select">Aumentar tamaño de texto e interfaz</label>
+              <select id="font-size-select" name="fontSize">
+                <option value="16">Tamaño estándar (16 px)</option>
+                <option value="18">Tamaño aumentado (18 px)</option>
+                <option value="20">Tamaño grande adulto mayor (20 px)</option>
+              </select>
+            </div>
+
+            <div class="form-group checkbox-group">
+              <input type="checkbox" id="senior-guard-toggle" name="seniorGuard" checked>
+              <label for="senior-guard-toggle">
+                Proteger situaciones que los adultos mayores no pueden hacer solos (ocultar pagos complejos y delegar a familiar)
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label for="family-config-select">Configuración para mí y para mi familia</label>
+              <select id="family-config-select" name="familyConfig">
+                <option value="Configuración personal activada (Adulto)">Configuración personal activada (Adulto)</option>
+                <option value="Configuración familiar activada (Abuelo/a asistido)">Configuración familiar activada (Abuelo/a asistido)</option>
+                <option value="Configuración familiar activada (Hijo/a con recordatorios)">Configuración familiar activada (Hijo/a con recordatorios)</option>
+              </select>
+            </div>
+
+            <p class="status-note" id="ajustes-status" role="status" aria-live="polite">
+              Tamaño actual: 16 px · Asistencia adulto mayor activa · Configuración personal activada (Adulto).
+            </p>
+          </article>
+
+          <article class="card surface-secondary" id="contacto">
+            <h3>Contacto y Soporte ConectaSalud</h3>
+            <p>¿Necesitas ayuda para registrar tu centro médico o configurar el perfil de un familiar?</p>
+
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="contacto-nombre">Tu nombre</label>
+                <input
+                  type="text"
+                  id="contacto-nombre"
+                  name="contactoNombre"
+                  placeholder="Escribe tu nombre"
+                  aria-describedby="err-contacto-nombre"
+                >
+                <p class="error-msg" id="err-contacto-nombre" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="contacto-correo">Correo electrónico</label>
+                <input
+                  type="email"
+                  id="contacto-correo"
+                  name="contactoCorreo"
+                  placeholder="correo@ejemplo.com"
+                  aria-describedby="err-contacto-correo"
+                >
+                <p class="error-msg" id="err-contacto-correo" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="contacto-mensaje">Mensaje</label>
+                <textarea
+                  id="contacto-mensaje"
+                  name="contactoMensaje"
+                  rows="3"
+                  placeholder="Cuéntanos cómo podemos ayudarte"
+                  aria-describedby="err-contacto-mensaje"
+                ></textarea>
+                <p class="error-msg" id="err-contacto-mensaje" role="alert"></p>
+              </div>
+
+              <button type="submit" class="btn-primary">Enviar mensaje</button>
+              <p class="status-note" id="contacto-estado" role="status" aria-live="polite"></p>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>ConectaSalud — Plataforma de servicios médicos para adultos, adultos mayores y centros médicos.</p>
+      <a href="#inicio" class="footer-top-link">Volver arriba</a>
+    </div>
+  </footer>
+</body>
+</html>
